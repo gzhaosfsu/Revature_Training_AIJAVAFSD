@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                background-color: blanchedalmond;
+                display: flex;
+                justify-content: center;
+            }
+            ul {
+                text-decoration-color: red;
+            }
+            button {
+                padding: auto;
+            }
+        </style>
+        <title>To-Do Application</title>
+    </head>
+    <body>
+        <div id="todoApp">
+            <h2>To-Do List</h2>
+            <!--gives id to the input field--> 
+            <!--limits the size of the task input to 25 characters-->
+            <!--provides a placeholder text for the input field-->
+            <input type="text" id="taskInput" placeholder="Enter a new task" maxlength="25">
+            <button id="addTaskButton">Add Task</button>
+            <ul id="taskList"></ul>
+            <p id="message"></p>
+        </div>
+        <script>
+            let taskInput = document.getElementById("taskInput");
+            let addTaskButton = document.getElementById("addTaskButton");
+            let taskList = document.getElementById("taskList");
+            let message = document.getElementById("message");
+
+            let tasks = [];
+
+            function displayMessage(msg) {
+                message.textContent = msg;
+            }
+
+            function renderTasks() {
+                taskList.innerHTML = "";
+                tasks.forEach((task, index) => {
+                    let li = document.createElement("li");
+                    
+                    let completeButton = document.createElement("input");
+                    completeButton.type = "checkbox";
+                    completeButton.checked = task.completed;
+                    completeButton.addEventListener("change", () => {
+                        tasks[index].completed = completeButton.checked;
+                        renderTasks();
+                        displayMessage("Task marked as completed.");
+                    });
+                    let deleteButton = document.createElement("button");
+                    deleteButton.textContent = "Delete";
+                    deleteButton.addEventListener("click", () => {
+                        tasks.splice(index, 1);
+                        renderTasks();
+                        displayMessage("Task deleted.");
+                    });
+                    if (task.completed) {
+                        li.style.textDecoration = "line-through";
+                    }
+                    li.appendChild(completeButton);
+                    li.appendChild(document.createTextNode(task.text));
+                    li.appendChild(deleteButton);
+                    taskList.appendChild(li);
+                });
+            }
+
+            addTaskButton.addEventListener("click", () => {
+                let taskText = taskInput.value.trim();
+                if (taskText === "") {
+                    displayMessage("Task cannot be empty.");
+                    return;
+                }
+                if (taskText.length > 25) {
+                    displayMessage("Task cannot be longer than 25 characters.");
+                    return;
+                }
+                tasks.push({ text: taskText, completed: false });
+                renderTasks();
+                taskInput.value = "";
+                displayMessage("Task added successfully.");
+            });
+        </script>
+    </body>
+</html>

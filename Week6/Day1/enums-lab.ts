@@ -84,7 +84,7 @@ console.log(`6. ${getMessage(OrderStatus.Shipped)}`);
 // Task 7: Listing the values
 console.log(`7. ${Object.values(OrderStatus)}`);
 console.log(`7. ${Object.keys(Direction)}`);
-console.log(`7. ${Object.keys(Direction).filter(key => !Number.isNaN(Number(key)))}`);
+console.log(`7. ${Object.keys(Direction).filter(key => Number.isNaN(Number(key)))}`);
 
 
 // Task 8: Checking a plain string

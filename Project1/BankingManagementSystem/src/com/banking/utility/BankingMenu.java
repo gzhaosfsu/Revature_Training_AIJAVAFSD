@@ -62,6 +62,11 @@ public class BankingMenu {
 		int customerID = input.getCustomerID();
 		System.out.println(bankOps.viewCustomer(customerID));
 	}
+	
+	public void checkAccount() throws InvalidAccountException, DataAccessException {
+		long accountID = input.getAccountNumber();
+		System.out.println("Account: " + accountID + " " + bankOps.checkAccount(accountID) );
+	}
 
 	public void deposit() throws InvalidAccountException, DataAccessException, InvalidAmountException, SQLException {
 		long accountID = input.getAccountNumber();
@@ -77,11 +82,6 @@ public class BankingMenu {
 		BigDecimal amount = input.getAmount();
 		bankOps.withdrawAccount(accountID, amount);
 		System.out.println("Withdraw successful for account: " + accountID + " of amount: " + amount);
-	}
-
-	public void checkAccount() throws InvalidAccountException, DataAccessException {
-		long accountID = input.getAccountNumber();
-		System.out.println("Account: " + accountID + " " + bankOps.checkAccount(accountID) );
 	}
 	
 	public void transfer() throws InvalidAccountException, InsufficientBalanceException, InvalidAmountException, DataAccessException, SQLException {

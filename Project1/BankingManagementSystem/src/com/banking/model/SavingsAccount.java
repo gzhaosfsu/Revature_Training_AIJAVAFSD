@@ -1,6 +1,5 @@
 package com.banking.model;
 import java.math.BigDecimal;
-import java.sql.Date;
 import java.time.LocalDate;
 
 import com.banking.exception.InsufficientBalanceException;

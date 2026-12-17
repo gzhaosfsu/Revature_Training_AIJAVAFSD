@@ -35,7 +35,12 @@ public class AccountOperations {
 		Customer customer = customerOperations.viewCustomer(customerID);
 		return accountDAO.createAccount(customer, accountType);
 	}
-
+	
+	public Account checkAccount(long accountID) throws InvalidAccountException, DataAccessException {
+		Account account = accountDAO.getAccount(accountID);
+		logger.info("Account {} successfully retrieve from database", account);
+		return account;
+	}
 
 	public void depositAccount(long accountID, BigDecimal amount) throws InvalidAccountException, DataAccessException, InvalidAmountException {
 		try (Connection conn = DBConnection.getConnection()) {
@@ -80,13 +85,7 @@ public class AccountOperations {
 			throw new DataAccessException("Database error during withdrawal", e);
 		}
 	}
-	
-	public Account checkAccount(long accountID) throws InvalidAccountException, DataAccessException {
-		Account account = accountDAO.getAccount(accountID);
-		logger.info("Account {} successfully retrieve from database", account);
-		return account;
-	}
-	
+
 	public void transferAccount(long fromAccountID, long toAccountID, BigDecimal amount) 
 			throws InvalidAccountException, InvalidAmountException, InsufficientBalanceException, DataAccessException, SQLException {
 		if (fromAccountID == toAccountID) {

@@ -1,6 +1,7 @@
 package com.banking.utility;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Scanner;
 
 public class InputUtility {
@@ -128,7 +129,10 @@ public class InputUtility {
 				// type casts to ensure input type
 				BigDecimal amount = new BigDecimal(input);
 				if (amount.compareTo(BigDecimal.ZERO) > 0) {
-					return amount;
+					return amount.setScale(2, RoundingMode.HALF_UP);
+				}
+				else if (amount.scale() > 2) {
+					return amount.setScale(2, RoundingMode.HALF_UP);
 				}
 				System.out.println("Error: Invalid amount. Transaction amount must be positive");
 			}
@@ -136,11 +140,6 @@ public class InputUtility {
 				System.out.println("Error: Invalid Input. Please enter a numeric amount");
 			}
 		}
-	}
-	
-	public void pressEnterToContinue() {
-	    System.out.println("\nPress Enter to return to the menu...");
-	    sc.nextLine();
 	}
 	
 	public String getTransactionType() {

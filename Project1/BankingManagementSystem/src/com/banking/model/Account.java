@@ -76,9 +76,13 @@ public class Account {
 	}
 	
 	public boolean withdraw(BigDecimal amount) throws InsufficientBalanceException, InvalidAmountException {
-		if (amount == null || (amount.compareTo(BigDecimal.ZERO) <= 0) || (amount.compareTo(this.balance) > 0)) {
+		if (amount == null || (amount.compareTo(BigDecimal.ZERO) <= 0)) {
+			throw new InvalidAmountException("Withdrawal amount must be a positive number");
+		}
+		if (amount.compareTo(this.balance) > 0) {
 			throw new InsufficientBalanceException("You cannot withdraw: " + amount + " this exceeds the account balance of: " + this.getBalance());
 		}
+		
 		this.balance = this.balance.subtract(amount);
 		return true;
 	}

@@ -36,16 +36,6 @@ public class TransactionOperations {
 		transactionDAO.insertTransaction(conn, transaction);
 	}
 	
-	public void insertTransaction(long accountNumber, String transactionType, BigDecimal amount, String transactionReference, LocalDateTime transactionDate) throws DataAccessException {
-		Transaction transaction = new Transaction(accountNumber, transactionType, amount, transactionReference, transactionDate);
-		try (Connection conn = DBConnection.getConnection()){
-			transactionDAO.insertTransaction(conn, transaction);
-		} catch (SQLException e) {
-			logger.error("Could not insert transaction {}", transaction, e);
-			throw new DataAccessException("Database Error while recording transaction", e);
-		}
-	}
-	
 	public void depositTransaction(Account account, BigDecimal amount, Connection conn) throws DataAccessException {
 		String transaction = "DEPOSIT";
 		String reference = String.format("DEP-%d-%s",
@@ -86,14 +76,7 @@ public class TransactionOperations {
 		return transactionDAO.getTransactions(accountNumber);
 	}
 	
-	// Lambda expressions: keep only the records that match the filter (e.g. t -> "DEPOSIT".equals(t.getTransactionType()))
-	public List<Transaction> filterTransactions(List<Transaction> transactions, Predicate<Transaction> filter) {
-		return transactions.stream()
-				.filter(filter)
-				.collect(Collectors.toList());
-	}
-
-	// Overload: the account's history filtered by type ("ALL", "DEPOSIT", "WITHDRAWAL" or "TRANSFER")
+	// Overload: the account's transaction history filtered by type ("ALL", "DEPOSIT", "WITHDRAWAL" or "TRANSFER")
 	public List<Transaction> viewTransactions(long accountNumber, String transactionType)
 			throws InvalidAccountException, DataAccessException {
 		List<Transaction> transactions = this.viewTransactions(accountNumber);
@@ -102,6 +85,13 @@ public class TransactionOperations {
 		}
 		// Lambda expression: keep only the records of the chosen type
 		return filterTransactions(transactions, t -> transactionType.equals(t.getTransactionType()));
+	}
+	
+	// Lambda expressions: keep only the records that match the filter (e.g. t -> "DEPOSIT".equals(t.getTransactionType()))
+	public List<Transaction> filterTransactions(List<Transaction> transactions, Predicate<Transaction> filter) {
+		return transactions.stream()
+				.filter(filter)
+				.collect(Collectors.toList());
 	}
 
 	// Stream API: total amount per transaction type (DEPOSIT, WITHDRAWAL, TRANSFER).

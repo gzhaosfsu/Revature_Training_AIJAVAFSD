@@ -21,14 +21,15 @@ public interface BankOperations {
 	
 	Customer viewCustomer(int customerID) throws CustomerNotFoundException;
 	
+	Account checkAccount(long accountID) 
+			throws InvalidAccountException, DataAccessException;
+	
 	void depositAccount(long accountID, BigDecimal amount) 
 			throws InvalidAccountException, DataAccessException, InvalidAmountException;
 	
 	void withdrawAccount(long accountID, BigDecimal amount) 
 			throws InvalidAccountException, InsufficientBalanceException, DataAccessException, InvalidAmountException;
-	
-	Account checkAccount(long accountID) 
-			throws InvalidAccountException, DataAccessException;
+
 	
 	public void transferAccount(long fromAccount, long toAccount, BigDecimal amount) 
 			throws InvalidAccountException, InsufficientBalanceException, InvalidAmountException, DataAccessException, SQLException;

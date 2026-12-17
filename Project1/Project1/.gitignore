@@ -1,0 +1,8 @@
+# Local configuration / credentials
+db.properties
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
